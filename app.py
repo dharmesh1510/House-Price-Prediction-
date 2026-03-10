@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
@@ -178,5 +179,6 @@ def api_predict():
 
 
 if __name__ == "__main__":
-    # Host and port are explicit for predictable localhost access.
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    # Railway provides PORT dynamically; local runs still default to 5000.
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
