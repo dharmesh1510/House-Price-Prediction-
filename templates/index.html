@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyderabad House Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-waves" aria-hidden="true">
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+    <div class="wave w3"></div>
+  </div>
+
+  <div class="page">
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="logo-pill"><span>HydPrice AI</span></div>
+        <span class="logo-sub">Hyderabad residential pricing</span>
+      </div>
+      <div class="nav-pills">
+        <button class="npill act" type="button" data-section="predict">Predict</button>
+        <button class="npill" type="button" data-section="insights">Insights</button>
+        <button class="npill" type="button" data-section="coverage">Coverage</button>
+      </div>
+    </nav>
+
+    <section class="hero section-panel" id="predict-panel" data-panel="predict">
+      <div class="hero-left">
+        <div class="badge"><div class="badge-dot"></div>Machine Learning Valuation Engine</div>
+        <h1 class="big-title">
+          Hyderabad house prices,
+          <span class="color1">reframed</span>
+          for
+          <span class="color2">faster decisions</span>
+        </h1>
+        <p class="hero-desc">
+          Estimate residential property value in lakhs using the trained {{ best_model_name }}
+          pipeline. The interface supports {{ location_count }} Hyderabad localities and returns
+          a confidence note based on training-range fit.
+        </p>
+        <div class="stat-chips">
+          <div class="schip">
+            <div class="schip-val">{{ location_count }}</div>
+            <div class="schip-lbl">Areas Covered</div>
+          </div>
+          <div class="schip">
+            <div class="schip-val">600-5000</div>
+            <div class="schip-lbl">Sq.Ft Range</div>
+          </div>
+          <div class="schip">
+            <div class="schip-val">1-4</div>
+            <div class="schip-lbl">BHK Range</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="house-wrap">
+        <div class="float-tag ft1">Coverage</div>
+        <div class="float-tag ft2">Model Ready</div>
+        <div class="float-tag ft3">Live API</div>
+        <div class="float-tag ft4">Hyderabad</div>
+
+        <div class="house-card">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a house">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#667eea"/>
+                <stop offset="100%" stop-color="#764ba2"/>
+              </linearGradient>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ec4899"/>
+                <stop offset="100%" stop-color="#be185d"/>
+              </linearGradient>
+              <linearGradient id="roofGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d946a1"/>
+                <stop offset="100%" stop-color="#9d174d"/>
+              </linearGradient>
+              <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6c35de"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+              <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+
+            <rect class="hv-sky" x="0" y="0" width="400" height="190" rx="20"/>
+            <ellipse cx="70" cy="40" rx="35" ry="16" fill="rgba(255,255,255,0.2)"/>
+            <ellipse cx="95" cy="34" rx="25" ry="14" fill="rgba(255,255,255,0.2)"/>
+            <ellipse cx="290" cy="50" rx="40" ry="18" fill="rgba(255,255,255,0.15)"/>
+            <ellipse cx="320" cy="43" rx="28" ry="14" fill="rgba(255,255,255,0.15)"/>
+            <circle cx="330" cy="55" r="28" fill="rgba(251,191,36,0.4)"/>
+            <circle cx="330" cy="55" r="20" fill="#fbbf24"/>
+            <rect class="hv-ground" x="0" y="185" width="400" height="115"/>
+            <path d="M0,185 Q100,178 200,185 Q300,192 400,185 L400,200 L0,200Z" fill="#c8e6c9"/>
+
+            <rect class="hv-trunk" x="28" y="155" width="10" height="35"/>
+            <ellipse class="hv-tree1" cx="33" cy="138" rx="24" ry="30"/>
+            <ellipse class="hv-tree2" cx="33" cy="125" rx="17" ry="21"/>
+            <rect class="hv-trunk" x="362" y="155" width="10" height="35"/>
+            <ellipse class="hv-tree1" cx="367" cy="138" rx="22" ry="28"/>
+            <ellipse class="hv-tree2" cx="367" cy="126" rx="15" ry="19"/>
+
+            <rect class="hv-chimney" x="272" y="72" width="24" height="54" rx="4"/>
+            <rect class="hv-chimney" x="267" y="67" width="34" height="10" rx="3"/>
+            <rect class="hv-wall" x="80" y="140" width="240" height="140" rx="6"/>
+            <polygon class="hv-roof" points="200,58 68,143 332,143"/>
+            <polygon class="hv-roof2" points="200,58 196,65 200,72 204,65"/>
+
+            <rect x="100" y="160" width="62" height="54" rx="6" fill="rgba(108,53,222,0.08)" stroke="rgba(108,53,222,0.3)" stroke-width="2"/>
+            <rect class="hv-win" x="104" y="164" width="54" height="46" rx="4"/>
+            <line x1="131" y1="164" x2="131" y2="210" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            <line x1="104" y1="187" x2="158" y2="187" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+
+            <rect x="238" y="160" width="62" height="54" rx="6" fill="rgba(108,53,222,0.08)" stroke="rgba(108,53,222,0.3)" stroke-width="2"/>
+            <rect class="hv-win" x="242" y="164" width="54" height="46" rx="4"/>
+            <line x1="269" y1="164" x2="269" y2="210" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            <line x1="242" y1="187" x2="296" y2="187" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+
+            <circle cx="200" cy="105" r="22" fill="rgba(108,53,222,0.1)" stroke="rgba(108,53,222,0.3)" stroke-width="2"/>
+            <circle class="hv-win" cx="200" cy="105" r="18"/>
+            <line x1="200" y1="87" x2="200" y2="123" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <line x1="182" y1="105" x2="218" y2="105" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+
+            <rect class="hv-door" x="169" y="210" width="62" height="70" rx="6"/>
+            <rect x="175" y="218" width="22" height="28" rx="3" fill="rgba(255,255,255,0.1)"/>
+            <rect x="203" y="218" width="22" height="28" rx="3" fill="rgba(255,255,255,0.1)"/>
+            <circle cx="236" cy="248" r="5" fill="#fbbf24"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section section-panel" id="predict" data-panel="predict">
+      <h2 class="fs-title">Professional valuation workspace</h2>
+      <p class="fs-sub">Use quick-pick localities or the full city dropdown. Results are returned in INR lakhs.</p>
+
+      <div class="form-grid">
+        <form id="predict-form" class="big-card">
+          <div class="card-section-title">Choose Location</div>
+          <div class="loc-bubbles">
+            {% for loc in featured_locations %}
+              <button class="loc-b{% if loop.first %} on{% endif %}" type="button" data-location="{{ loc }}">{{ loc }}</button>
+            {% endfor %}
+          </div>
+
+          <label class="field">
+            <span class="field-label">All Hyderabad Areas</span>
+            <select id="location" class="sel-box" required>
+              {% for loc in locations %}
+                <option value="{{ loc }}"{% if loc == default_location %} selected{% endif %}>{{ loc }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <div class="card-section-title">Size</div>
+          <div class="sl-wrap">
+            <div class="sl-head"><span class="sl-label">Area</span><span class="sl-val" id="area_sqft_value">1450 sqft</span></div>
+            <input id="area_sqft" type="range" min="600" max="5000" value="1450">
+          </div>
+
+          <div class="card-section-title">Bedrooms</div>
+          <div class="bhk-cards" id="bhk_group">
+            <button class="bhkc" type="button" data-value="1"><div class="n">1</div><div class="t">BHK</div></button>
+            <button class="bhkc" type="button" data-value="2"><div class="n">2</div><div class="t">BHK</div></button>
+            <button class="bhkc on" type="button" data-value="3"><div class="n">3</div><div class="t">BHK</div></button>
+            <button class="bhkc" type="button" data-value="4"><div class="n">4</div><div class="t">BHK</div></button>
+          </div>
+          <input id="bhk" type="hidden" value="3">
+
+          <div class="card-section-title">Property Details</div>
+          <div class="detail-grid">
+            <div>
+              <div class="sl-head"><span class="sl-label">Bathrooms</span><span class="sl-val" id="bathrooms_value">2</span></div>
+              <input id="bathrooms" type="range" min="1" max="5" value="2">
+            </div>
+            <div>
+              <div class="sl-head"><span class="sl-label">Age</span><span class="sl-val" id="age_value">5 yrs</span></div>
+              <input id="age" type="range" min="0" max="35" value="5">
+            </div>
+          </div>
+
+          <div class="card-section-title">Furnishing</div>
+          <div class="tog-chips" id="furnishing_group">
+            <button class="tog-c" type="button" data-value="Unfurnished">Unfurnished</button>
+            <button class="tog-c on" type="button" data-value="Semi-Furnished">Semi-Furnished</button>
+            <button class="tog-c" type="button" data-value="Furnished">Furnished</button>
+          </div>
+          <input id="furnishing" type="hidden" value="Semi-Furnished">
+
+          <div class="detail-grid bottom-grid">
+            <div>
+              <div class="card-section-title compact-title">Parking</div>
+              <div class="tog-chips" id="parking_group">
+                <button class="tog-c on" type="button" data-value="Yes">Yes</button>
+                <button class="tog-c" type="button" data-value="No">No</button>
+              </div>
+              <input id="parking" type="hidden" value="Yes">
+            </div>
+            <div class="context-card">
+              <div class="context-title">Inference notes</div>
+              <p>Floor number is managed internally using the training-data median to keep the UI focused on the strongest user-supplied drivers.</p>
+            </div>
+          </div>
+        </form>
+
+        <div class="result-column">
+          <button id="predict-btn" class="predict-big" type="submit" form="predict-form">Predict Price</button>
+
+          <article id="result-card" class="result-card" aria-live="polite">
+            <div class="rc-section">
+              <div class="rc-label">Estimated Price · Hyderabad</div>
+              <div class="rc-price" id="result-value">&#8377;0.00L</div>
+              <div class="rc-range" id="result-range">Range: &#8377;0.00L - &#8377;0.00L · 0/sqft</div>
+            </div>
+
+            <div class="rc-conf">
+              <div class="rc-conf-label"><span>Confidence Score</span><span id="confidence-percent">0%</span></div>
+              <div class="rc-track"><div class="rc-fill" id="confidence-fill"></div></div>
+              <p class="rc-note" id="result-note">Run a prediction to view model confidence context.</p>
+            </div>
+
+            <div class="rc-features">
+              <div class="rcf">
+                <span class="rcf-name">Location</span>
+                <span class="rcf-val" id="summary-location">Madhapur</span>
+              </div>
+              <div class="rcf">
+                <span class="rcf-name">Area</span>
+                <span class="rcf-val" id="summary-area">1450 sqft</span>
+              </div>
+              <div class="rcf">
+                <span class="rcf-name">Configuration</span>
+                <span class="rcf-val" id="summary-config">3 BHK · 2 Bath</span>
+              </div>
+              <div class="rcf">
+                <span class="rcf-name">Finish</span>
+                <span class="rcf-val" id="summary-finish">Semi-Furnished · Parking</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="error-card" class="error-card hidden" aria-live="assertive"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-section section-panel hidden-panel" id="insights" data-panel="insights">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Insights</p>
+          <h2 class="section-title">Model performance snapshot</h2>
+        </div>
+        <p class="section-copy">These values come from the latest saved training run and compare the candidate regressors on the held-out test split.</p>
+      </div>
+
+      <div class="insight-grid">
+        {% for row in metrics %}
+          <article class="insight-card{% if loop.first %} winner{% endif %}">
+            <p class="insight-model">{{ row.model }}</p>
+            <div class="metric-row">
+              <span>MAE</span>
+              <strong>{{ row.mae }} Lakhs</strong>
+            </div>
+            <div class="metric-row">
+              <span>RMSE</span>
+              <strong>{{ row.rmse }} Lakhs</strong>
+            </div>
+            <div class="metric-row">
+              <span>R² Score</span>
+              <strong>{{ row.r2 }}</strong>
+            </div>
+            {% if loop.first %}
+              <p class="insight-badge">Current production winner</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="data-section section-panel hidden-panel" id="coverage" data-panel="coverage">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Coverage</p>
+          <h2 class="section-title">City-wide support summary</h2>
+        </div>
+        <p class="section-copy">The app is backed by the Hyderabad locality master list, the latest training metadata, and preprocessing support for all configured areas.</p>
+      </div>
+
+      <div class="coverage-grid">
+        <article class="coverage-card">
+          <p class="coverage-label">Localities</p>
+          <h3>{{ location_count }}</h3>
+          <p>Every listed Hyderabad area is available in the prediction dropdown and in the encoder category set.</p>
+        </article>
+        <article class="coverage-card">
+          <p class="coverage-label">Area Band</p>
+          <h3>{{ area_min }}-{{ area_max }} sqft</h3>
+          <p>Predictions are strongest inside the trained area range and remain available across the full UI slider limits.</p>
+        </article>
+        <article class="coverage-card">
+          <p class="coverage-label">Age Support</p>
+          <h3>0-{{ age_max }} years</h3>
+          <p>Confidence notes are derived from how close the requested property profile is to the training data range.</p>
+        </article>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card premium">
+          <p>Premium core</p>
+          <strong>{{ coverage.premium_count }}</strong>
+          <span>Luxury and top-value micro-markets</span>
+        </article>
+        <article class="tier-card high">
+          <p>High-demand</p>
+          <strong>{{ coverage.high_count }}</strong>
+          <span>IT corridor and strong central demand zones</span>
+        </article>
+        <article class="tier-card balanced">
+          <p>Balanced</p>
+          <strong>{{ coverage.balanced_count }}</strong>
+          <span>Established mid-range residential locations</span>
+        </article>
+        <article class="tier-card growth">
+          <p>Growth corridors</p>
+          <strong>{{ coverage.growth_count }}</strong>
+          <span>Emerging and peripheral expansion markets</span>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
